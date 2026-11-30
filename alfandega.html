@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Controle aduaneiro e desembaraço fiscal do SGRC-Suape">
+  <title>Controle aduaneiro · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="customs">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html"><img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário"></a>
+      <nav class="primary-nav">
+        <span class="nav-label">Operação</span>
+        <a class="nav-link" data-page="dashboard" href="index.html"><span class="nav-icon">⌂</span>Painel logístico</a>
+        <a class="nav-link" data-page="appointments" href="agendamentos.html"><span class="nav-icon">◷</span>Agendamentos</a>
+        <a class="nav-link" data-page="patio" href="patio.html"><span class="nav-icon">⌖</span>Movimentação de pátio</a>
+        <a class="nav-link" data-page="gate" href="guarita.html"><span class="nav-icon">▣</span>Guarita de acesso</a>
+        <a class="nav-link" data-page="customs" href="alfandega.html"><span class="nav-icon">⚖</span>Controle aduaneiro</a>
+        <span class="nav-label" style="margin-top:18px">Governança &amp; Campo</span>
+        <a class="nav-link" data-page="reports" href="relatorios.html"><span class="nav-icon">▤</span>Relatórios e auditoria</a>
+        <a class="nav-link" data-page="admin" href="admin.html"><span class="nav-icon">⚙</span>Administração</a>
+        <a class="nav-link" data-page="driver" href="motorista.html"><span class="nav-icon">↗</span>Consulta do motorista</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo</div>
+        <small>Persistência local (localStorage)<br>Baseado no SRS v1.1 · 26 nov. 2026</small>
+      </div>
+    </aside>
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb">SGRC-Suape <span aria-hidden="true">/</span> <strong>Controle aduaneiro</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+          <button class="icon-btn" id="notification-button" type="button" aria-label="Ver notificações" title="Notificações de liberação (RF-08)">♢<span class="notification-badge" id="topbar-badge">1</span></button>
+          <div class="role-switcher" id="role-switcher">
+            <button class="profile-btn" id="profile-switcher-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Alternar perfil simulado">
+              <span class="avatar" id="topbar-avatar">ED</span>
+              <span class="profile-copy">
+                <strong id="topbar-user-name">Eduardo</strong>
+                <small id="topbar-user-role">Gestor_Industria ▾</small>
+              </span>
+            </button>
+            <div class="role-dropdown" id="role-dropdown" role="menu" aria-label="Perfis de acesso RF-16"></div>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="access-guard-banner"></div>
+        <section class="page-heading reveal">
+          <div>
+            <p class="eyebrow">RF-06 · RF-08 · RF-09 · RF-10 · RN-02 · RN-07</p>
+            <h1>Controle aduaneiro e fiscal</h1>
+            <p class="lede">Governe o status fiscal dos contêineres (Receita Federal / Órgãos Anuentes). A liberação dispara alerta persistente ao gestor e habilita autorizações; a retenção aplica bloqueio imediato.</p>
+          </div>
+          <div class="heading-actions">
+            <a class="btn btn-secondary" href="index.html">← Voltar ao painel</a>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="card reveal">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Deliberação fiscal por contêiner</h2>
+                <p class="card-subtitle">Perfil exclusivo: Orgao_Regulador (RN-07) · Soberania fiscal garantida</p>
+              </div>
+              <span class="status status-blue" id="customs-role-badge">Barramento Fiscal</span>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Contêiner / Indústria</th>
+                      <th>Status Aduaneiro Atual</th>
+                      <th>Agendamento Vinculado</th>
+                      <th>Deliberação Fiscal (RF-06)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customs-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack">
+            <article class="card card-pad reveal">
+              <p class="eyebrow">Efeitos sistêmicos automáticos</p>
+              <div class="steps">
+                <div class="step"><span class="step-num">01</span><div><strong>Liberado pela Alfândega</strong><p>Grava data/hora de liberação, gera alerta não lido ao Gestor (RF-08) e emite autorização se houver veículo/motorista (RF-10).</p></div></div>
+                <div class="step"><span class="step-num">02</span><div><strong>Retido para Inspeção</strong><p>Bloqueia imediatamente o agendamento como <strong>Bloqueado Aduana</strong> e invalida qualquer código de entrada (RF-09 / RN-02).</p></div></div>
+                <div class="step"><span class="step-num">03</span><div><strong>Segregação estrita (CT-10)</strong><p>Outros perfis (como Operador_Patio) recebem bloqueio de acesso negado ao tentar alterar status fiscal.</p></div></div>
+              </div>
+            </article>
+            <article class="callout reveal">
+              <p><strong>Teste de Aceitação CT-05 e CT-10</strong><br>Com o perfil <strong>Orgao_Regulador</strong>, libere um contêiner retido e retorne ao Painel Logístico para ver a notificação RF-08 surgir automaticamente. Depois, troque para <strong>Operador_Patio</strong> para testar o bloqueio CT-10.</p>
+            </article>
+          </aside>
+        </div>
+        <p class="footer-note">SGRC-Suape v1.1 · Governança aduaneira sincronizada com Notificações, Agendamentos e Auditoria.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

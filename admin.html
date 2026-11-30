@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administração de contas, perfis, indústrias e credenciamento de motoristas do SGRC-Suape">
+  <title>Administração do sistema · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="admin">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html"><img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário"></a>
+      <nav class="primary-nav">
+        <span class="nav-label">Operação</span>
+        <a class="nav-link" data-page="dashboard" href="index.html"><span class="nav-icon">⌂</span>Painel logístico</a>
+        <a class="nav-link" data-page="appointments" href="agendamentos.html"><span class="nav-icon">◷</span>Agendamentos</a>
+        <a class="nav-link" data-page="patio" href="patio.html"><span class="nav-icon">⌖</span>Movimentação de pátio</a>
+        <a class="nav-link" data-page="gate" href="guarita.html"><span class="nav-icon">▣</span>Guarita de acesso</a>
+        <a class="nav-link" data-page="customs" href="alfandega.html"><span class="nav-icon">⚖</span>Controle aduaneiro</a>
+        <span class="nav-label" style="margin-top:18px">Governança &amp; Campo</span>
+        <a class="nav-link" data-page="reports" href="relatorios.html"><span class="nav-icon">▤</span>Relatórios e auditoria</a>
+        <a class="nav-link" data-page="admin" href="admin.html"><span class="nav-icon">⚙</span>Administração</a>
+        <a class="nav-link" data-page="driver" href="motorista.html"><span class="nav-icon">↗</span>Consulta do motorista</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo</div>
+        <small>Persistência local (localStorage)<br>Baseado no SRS v1.1 · 26 nov. 2026</small>
+      </div>
+    </aside>
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb">SGRC-Suape <span aria-hidden="true">/</span> <strong>Administração do sistema</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+          <button class="icon-btn" id="notification-button" type="button" aria-label="Ver notificações" title="Notificações de liberação (RF-08)">♢<span class="notification-badge" id="topbar-badge">1</span></button>
+          <div class="role-switcher" id="role-switcher">
+            <button class="profile-btn" id="profile-switcher-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Alternar perfil simulado">
+              <span class="avatar" id="topbar-avatar">ED</span>
+              <span class="profile-copy">
+                <strong id="topbar-user-name">Eduardo</strong>
+                <small id="topbar-user-role">Gestor_Industria ▾</small>
+              </span>
+            </button>
+            <div class="role-dropdown" id="role-dropdown" role="menu" aria-label="Perfis de acesso RF-16"></div>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="access-guard-banner"></div>
+        <section class="page-heading reveal">
+          <div>
+            <p class="eyebrow">RF-16 · RN-07 · RN-10 · Seção 3.5</p>
+            <h1>Administração do sistema</h1>
+            <p class="lede">Gerencie contas de usuários e os 6 perfis operacionais, mantenha o cadastro de indústrias consignatárias e controle o credenciamento ativo de motoristas (Motorista_Industria).</p>
+          </div>
+          <div class="heading-actions">
+            <button class="btn btn-secondary" id="reset-demo-data" type="button">↺ Restaurar dados demo</button>
+            <a class="btn btn-secondary" href="index.html">← Voltar ao painel</a>
+          </div>
+        </section>
+
+        <section class="card reveal">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Governança técnica e cadastros mestres</h2>
+              <p class="card-subtitle">Perfil exclusivo: Administrador · Alinhado às entidades UsuarioSistema, Industria, Motorista e Motorista_Industria</p>
+            </div>
+            <span class="status status-blue">v1.1 · 6 Perfis</span>
+          </div>
+          <div class="card-body">
+            <div class="report-tabs" role="tablist" aria-label="Módulos administrativos">
+              <button class="report-tab active" data-tab="users-panel" type="button" role="tab" aria-selected="true">Usuários e Perfis (UsuarioSistema)</button>
+              <button class="report-tab" data-tab="industries-panel" type="button" role="tab" aria-selected="false">Indústrias (Industria)</button>
+              <button class="report-tab" data-tab="drivers-panel" type="button" role="tab" aria-selected="false">Motoristas e Credenciais (RN-10)</button>
+            </div>
+
+            <!-- Tab 1: UsuarioSistema -->
+            <div class="tab-panel active" id="users-panel" role="tabpanel" style="margin-top:18px">
+              <form id="admin-user-form" class="form-grid" style="margin-bottom:20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px">
+                <div class="form-field"><label class="form-label" for="admin-user-name">Nome completo</label><input class="form-input" id="admin-user-name" placeholder="Ex.: Ana Paula Silva" required></div>
+                <div class="form-field"><label class="form-label" for="admin-user-email">E-mail institucional (único)</label><input class="form-input" id="admin-user-email" type="email" placeholder="ana.silva@suape.pe.gov.br" required></div>
+                <div class="form-field">
+                  <label class="form-label" for="admin-user-role">Perfil de acesso (RF-16)</label>
+                  <select class="form-input" id="admin-user-role" required>
+                    <option value="Gestor_Industria">Gestor_Industria</option>
+                    <option value="Operador_Patio">Operador_Patio</option>
+                    <option value="Fiscal_Guarita">Fiscal_Guarita</option>
+                    <option value="Orgao_Regulador">Orgao_Regulador</option>
+                    <option value="Autoridade_Portuaria">Autoridade_Portuaria</option>
+                    <option value="Administrador">Administrador</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="admin-user-industry">Indústria vinculada (obrigatório para Gestor)</label>
+                  <select class="form-input" id="admin-user-industry">
+                    <option value="">Nenhuma (órgão/terminal)</option>
+                  </select>
+                </div>
+                <div class="form-actions full" style="margin-top:4px">
+                  <button class="btn btn-primary" type="submit">＋ Cadastrar usuário</button>
+                </div>
+              </form>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID / Nome</th>
+                      <th>E-mail</th>
+                      <th>Perfil (RN-07)</th>
+                      <th>Indústria</th>
+                      <th>Status</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-rows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 2: Industria -->
+            <div class="tab-panel" id="industries-panel" role="tabpanel" style="margin-top:18px">
+              <form id="admin-industry-form" class="form-grid three" style="margin-bottom:20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px">
+                <div class="form-field"><label class="form-label" for="admin-ind-cnpj">CNPJ (14 dígitos numéricos)</label><input class="form-input" id="admin-ind-cnpj" maxlength="14" inputmode="numeric" placeholder="11222333000181" required></div>
+                <div class="form-field"><label class="form-label" for="admin-ind-name">Razão Social</label><input class="form-input" id="admin-ind-name" placeholder="Petroquímica Suape S.A." required></div>
+                <div class="form-field"><label class="form-label" for="admin-ind-sector">Setor Industrial</label><input class="form-input" id="admin-ind-sector" placeholder="Petroquímico / Logística" required></div>
+                <div class="form-actions full" style="margin-top:4px">
+                  <button class="btn btn-primary" type="submit">＋ Cadastrar indústria</button>
+                </div>
+              </form>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>CNPJ</th>
+                      <th>Razão Social</th>
+                      <th>Setor</th>
+                      <th>Status</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-industries-rows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Tab 3: Motorista & Motorista_Industria -->
+            <div class="tab-panel" id="drivers-panel" role="tabpanel" style="margin-top:18px">
+              <form id="admin-driver-form" class="form-grid" style="margin-bottom:20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px">
+                <div class="form-field"><label class="form-label" for="admin-drv-name">Nome completo do motorista</label><input class="form-input" id="admin-drv-name" placeholder="Ex.: Roberto Almeida" required></div>
+                <div class="form-field"><label class="form-label" for="admin-drv-cpf">CPF (armazenado via SHA-256 · RP-01)</label><input class="form-input" id="admin-drv-cpf" inputmode="numeric" placeholder="000.000.000-00" required></div>
+                <div class="form-field"><label class="form-label" for="admin-drv-cnh">CNH (11 dígitos · RN-10)</label><input class="form-input" id="admin-drv-cnh" maxlength="11" inputmode="numeric" placeholder="11223344556" required></div>
+                <div class="form-field"><label class="form-label" for="admin-drv-phone">Telefone</label><input class="form-input" id="admin-drv-phone" maxlength="11" inputmode="tel" placeholder="81988776655" required></div>
+                <div class="form-field full"><label class="form-label" for="admin-drv-industry">Credenciar na Indústria (Motorista_Industria · RN-10)</label><select class="form-input" id="admin-drv-industry" required></select></div>
+                <div class="form-actions full" style="margin-top:4px">
+                  <button class="btn btn-primary" type="submit">＋ Credenciar motorista</button>
+                </div>
+              </form>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Motorista / CPF Mascarado</th>
+                      <th>Hash SHA-256 (RNF-02)</th>
+                      <th>CNH</th>
+                      <th>Indústria Credenciada</th>
+                      <th>Vínculo (RN-10)</th>
+                      <th>Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-drivers-rows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+        <p class="footer-note">SGRC-Suape v1.1 · Governança de contas, perfis e credenciamentos persistida em localStorage.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

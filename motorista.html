@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="Consulta rápida de autorização para motoristas do SGRC-Suape">
+  <title>Consulta do motorista · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="driver-page" data-page="driver">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="breadcrumb">SGRC-Suape <span>/</span> <strong>Consulta do motorista (RP-04)</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste WCAG AA">◐</button>
+          <a class="icon-btn" href="index.html" aria-label="Voltar ao painel" title="Portal gerencial">⌂</a>
+        </div>
+      </header>
+      <div class="page-content">
+        <section class="driver-hero reveal">
+          <div class="driver-brand">
+            <img class="brand-mark" src="img/logo-mark.svg" alt="Símbolo SGRC-Suape">
+            <span><strong>SGRC-SUAPE</strong><small>consulta pública de autorização</small></span>
+          </div>
+          <p class="eyebrow">RF-11 · RNF-01 (≤ 2,0s) · RNF-02 (SHA-256)</p>
+          <h1>Vai para o terminal?</h1>
+          <p class="lede">Consulte sua autorização pelo CPF antes de pegar a estrada. O sistema calcula o resumo SHA-256 localmente e indica se sua entrada está autorizada ou bloqueada.</p>
+          <form class="driver-form" id="driver-form">
+            <div class="form-field">
+              <label class="form-label" for="driver-cpf">Seu CPF (11 dígitos)</label>
+              <input class="form-input" id="driver-cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" aria-describedby="driver-cpf-hint" required>
+              <span class="form-hint" id="driver-cpf-hint">Protegido pela LGPD (RP-01): consultado exclusivamente via resumo criptográfico SHA-256.</span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Consultar autorização <span aria-hidden="true">→</span></button>
+            <div class="form-actions" style="justify-content:flex-start;margin-top:12px">
+              <button class="btn btn-ghost" id="driver-demo-authorized" type="button">Exemplo autorizado</button>
+              <button class="btn btn-ghost" id="driver-demo-blocked" type="button">Exemplo bloqueado</button>
+            </div>
+          </form>
+          <div class="driver-result" id="driver-result" role="status" aria-live="polite"></div>
+        </section>
+        <div class="driver-footnote">
+          <span aria-hidden="true">ⓘ</span>
+          <span>Em caso de bloqueio aduaneiro ou janela expirada, não se desloque à guarita. Procure o gestor da sua indústria. Interface responsiva a partir de <strong>360px</strong> com contraste WCAG 2.1 AA (≥ 4,5:1).</span>
+        </div>
+        <p class="footer-note">SGRC-Suape v1.1 · Acesso web sem instalação nativa (RP-04) · Sincronizado com Agendamentos e Alfândega.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

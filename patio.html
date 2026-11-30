@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Movimentação e localização de contêineres no pátio do SGRC-Suape">
+  <title>Movimentação de pátio · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="patio">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html"><img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário"></a>
+      <nav class="primary-nav">
+        <span class="nav-label">Operação</span>
+        <a class="nav-link" data-page="dashboard" href="index.html"><span class="nav-icon">⌂</span>Painel logístico</a>
+        <a class="nav-link" data-page="appointments" href="agendamentos.html"><span class="nav-icon">◷</span>Agendamentos</a>
+        <a class="nav-link" data-page="patio" href="patio.html"><span class="nav-icon">⌖</span>Movimentação de pátio</a>
+        <a class="nav-link" data-page="gate" href="guarita.html"><span class="nav-icon">▣</span>Guarita de acesso</a>
+        <a class="nav-link" data-page="customs" href="alfandega.html"><span class="nav-icon">⚖</span>Controle aduaneiro</a>
+        <span class="nav-label" style="margin-top:18px">Governança &amp; Campo</span>
+        <a class="nav-link" data-page="reports" href="relatorios.html"><span class="nav-icon">▤</span>Relatórios e auditoria</a>
+        <a class="nav-link" data-page="admin" href="admin.html"><span class="nav-icon">⚙</span>Administração</a>
+        <a class="nav-link" data-page="driver" href="motorista.html"><span class="nav-icon">↗</span>Consulta do motorista</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo</div>
+        <small>Persistência local (localStorage)<br>Baseado no SRS v1.1 · 26 nov. 2026</small>
+      </div>
+    </aside>
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb">SGRC-Suape <span aria-hidden="true">/</span> <strong>Movimentação de pátio</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+          <button class="icon-btn" id="notification-button" type="button" aria-label="Ver notificações" title="Notificações de liberação (RF-08)">♢<span class="notification-badge" id="topbar-badge">1</span></button>
+          <div class="role-switcher" id="role-switcher">
+            <button class="profile-btn" id="profile-switcher-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Alternar perfil simulado">
+              <span class="avatar" id="topbar-avatar">ED</span>
+              <span class="profile-copy">
+                <strong id="topbar-user-name">Eduardo</strong>
+                <small id="topbar-user-role">Gestor_Industria ▾</small>
+              </span>
+            </button>
+            <div class="role-dropdown" id="role-dropdown" role="menu" aria-label="Perfis de acesso RF-16"></div>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="access-guard-banner"></div>
+        <section class="page-heading reveal">
+          <div>
+            <p class="eyebrow">UC-03 · RF-04 · RF-05 · RN-09 · Até 3 interações</p>
+            <h1>Movimentação de pátio</h1>
+            <p class="lede">Atualize a coordenada física tridimensional do contêiner em poucos passos. Cada troca valida disponibilidade exclusiva e grava na trilha de auditoria.</p>
+          </div>
+          <div class="heading-actions"><a class="btn btn-secondary" href="index.html">← Voltar ao painel</a></div>
+        </section>
+
+        <div class="content-grid">
+          <section class="stack">
+            <article class="card reveal">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Consultar e atualizar posição</h2>
+                  <p class="card-subtitle">Perfil autorizado: Operador_Patio · RN-07 · Exclusividade 3D (RN-09)</p>
+                </div>
+                <span class="status status-green" id="patio-role-status">Operação habilitada</span>
+              </div>
+              <div class="card-body">
+                <form id="patio-form">
+                  <div class="form-field" style="margin-bottom:18px">
+                    <label class="form-label" for="patio-container">Código do contêiner · ISO 6346</label>
+                    <input class="form-input" id="patio-container" maxlength="11" placeholder="Ex.: MSKU4829104" required>
+                    <span class="form-hint">Consulte para visualizar a posição vigente e o histórico cronológico (RF-05).</span>
+                  </div>
+                  <div class="form-note" id="current-location" style="margin-bottom:20px">
+                    <strong>Posição atual</strong>
+                    <span>Informe um código cadastrado</span>
+                    <small>O histórico aparecerá após a consulta</small>
+                  </div>
+                  <div class="form-grid three">
+                    <div class="form-field"><label class="form-label" for="patio-quadra">Quadra</label><select class="form-input" id="patio-quadra"><option>01</option><option>02</option><option selected>04</option><option>07</option></select></div>
+                    <div class="form-field"><label class="form-label" for="patio-bloco">Bloco</label><select class="form-input" id="patio-bloco"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></div>
+                    <div class="form-field"><label class="form-label" for="patio-pilha">Pilha</label><select class="form-input" id="patio-pilha"><option>01</option><option>02</option><option selected>03</option><option>04</option></select></div>
+                    <div class="form-field"><label class="form-label" for="patio-nivel">Nível (≥ 1)</label><select class="form-input" id="patio-nivel"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-secondary" id="patio-demo" type="button">Consultar exemplo</button>
+                    <button class="btn btn-primary" id="patio-submit-btn" type="submit">Salvar localização <span aria-hidden="true">→</span></button>
+                  </div>
+                </form>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Histórico de movimentações (Mov_Patio)</h2>
+                  <p class="card-subtitle">Somente inserção · timestamp UTC · registros não podem ser editados ou excluídos</p>
+                </div>
+                <span class="status status-blue">RF-05 · RF-13</span>
+              </div>
+              <div class="card-body">
+                <ul class="info-list" id="patio-history">
+                  <li><span>Aguardando consulta</span><strong>Informe um código ISO 6346 acima</strong></li>
+                </ul>
+              </div>
+            </article>
+          </section>
+
+          <aside class="stack">
+            <article class="card card-pad reveal">
+              <p class="eyebrow">Regras de campo</p>
+              <div class="steps">
+                <div class="step"><span class="step-num">01</span><div><strong>Consultar (RF-05)</strong><p>Informe o código e confira a posição atual e histórico.</p></div></div>
+                <div class="step"><span class="step-num">02</span><div><strong>Selecionar destino</strong><p>Quadra, bloco, pilha e nível disponíveis.</p></div></div>
+                <div class="step"><span class="step-num">03</span><div><strong>Registrar (RF-04)</strong><p>O sistema verifica ocupação (RN-09) e grava a auditoria.</p></div></div>
+              </div>
+            </article>
+            <article class="callout reveal">
+              <p><strong>Teste de exceção CT-04 (RN-09)</strong><br>Experimente salvar <strong>Q-02 / A / P1 / N1</strong> para visualizar a trava de exclusividade: a posição já está ocupada pelo contêiner ativo <strong>MSKU9012340</strong>.</p>
+            </article>
+          </aside>
+        </div>
+        <p class="footer-note">SGRC-Suape v1.1 · Exclusividade de coordenada RN-09 e histórico Mov_Patio sincronizados.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

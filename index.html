@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="Painel logístico do SGRC-Suape, sistema de gestão e rastreabilidade de contêineres em Suape.">
+  <title>Painel logístico · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="dashboard">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html"><img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário"></a>
+      <nav class="primary-nav">
+        <span class="nav-label">Operação</span>
+        <a class="nav-link" data-page="dashboard" href="index.html"><span class="nav-icon">⌂</span>Painel logístico</a>
+        <a class="nav-link" data-page="appointments" href="agendamentos.html"><span class="nav-icon">◷</span>Agendamentos</a>
+        <a class="nav-link" data-page="patio" href="patio.html"><span class="nav-icon">⌖</span>Movimentação de pátio</a>
+        <a class="nav-link" data-page="gate" href="guarita.html"><span class="nav-icon">▣</span>Guarita de acesso</a>
+        <a class="nav-link" data-page="customs" href="alfandega.html"><span class="nav-icon">⚖</span>Controle aduaneiro</a>
+        <span class="nav-label" style="margin-top:18px">Governança &amp; Campo</span>
+        <a class="nav-link" data-page="reports" href="relatorios.html"><span class="nav-icon">▤</span>Relatórios e auditoria</a>
+        <a class="nav-link" data-page="admin" href="admin.html"><span class="nav-icon">⚙</span>Administração</a>
+        <a class="nav-link" data-page="driver" href="motorista.html"><span class="nav-icon">↗</span>Consulta do motorista</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo</div>
+        <small>Persistência local (localStorage)<br>Baseado no SRS v1.1 · 26 nov. 2026</small>
+      </div>
+    </aside>
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb">SGRC-Suape <span aria-hidden="true">/</span> <strong>Painel logístico</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+          <button class="icon-btn" id="notification-button" type="button" aria-label="Ver notificações" title="Notificações de liberação (RF-08)">♢<span class="notification-badge" id="topbar-badge">1</span></button>
+          <div class="role-switcher" id="role-switcher">
+            <button class="profile-btn" id="profile-switcher-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Alternar perfil simulado">
+              <span class="avatar" id="topbar-avatar">ED</span>
+              <span class="profile-copy">
+                <strong id="topbar-user-name">Eduardo</strong>
+                <small id="topbar-user-role">Gestor_Industria ▾</small>
+              </span>
+            </button>
+            <div class="role-dropdown" id="role-dropdown" role="menu" aria-label="Perfis de acesso RF-16"></div>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="access-guard-banner"></div>
+        <section class="page-heading reveal">
+          <div>
+            <p class="eyebrow">RF-07 · RF-08 · RF-16 · RN-07</p>
+            <h1>Visão operacional</h1>
+            <p class="lede">Acompanhe o fluxo de cargas do terminal em tempo real — sem planilhas isoladas e com sincronização imediata entre pátio, alfândega, indústrias e guaritas.</p>
+          </div>
+          <div class="heading-actions">
+            <a class="btn btn-primary" href="agendamentos.html">＋ Novo agendamento</a>
+            <a class="btn btn-secondary" href="alfandega.html">⚖ Simular Alfândega</a>
+            <a class="btn btn-secondary" href="relatorios.html">Ver relatórios</a>
+          </div>
+        </section>
+
+        <section class="kpi-grid reveal" aria-label="Indicadores operacionais">
+          <article class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Contêineres ativos</span><span class="kpi-icon">▦</span></div>
+            <strong class="kpi-value" id="kpi-total">5</strong>
+            <span class="kpi-foot" id="kpi-total-foot">Monitorados no complexo</span>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Liberados pela Alfândega</span><span class="kpi-icon">✓</span></div>
+            <strong class="kpi-value" id="kpi-released">3</strong>
+            <span class="kpi-foot" id="kpi-released-foot">Aptos para retirada</span>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Retidos / Aguardando</span><span class="kpi-icon">◷</span></div>
+            <strong class="kpi-value" id="kpi-blocked">1</strong>
+            <span class="kpi-foot"><strong id="kpi-critical-count">2</strong> em permanência &gt; 48h</span>
+          </article>
+          <article class="card kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Agendamentos ativos</span><span class="kpi-icon">↗</span></div>
+            <strong class="kpi-value" id="kpi-appointments">1</strong>
+            <span class="kpi-foot">Vínculo 1:1 ativo (RN-03)</span>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <div class="stack">
+            <div id="notifications-container" class="stack" aria-live="polite"></div>
+
+            <article class="card reveal">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Contêineres em operação</h2>
+                  <p class="card-subtitle">Estado sincronizado entre módulos · RF-07 · Canal SSE simulado</p>
+                </div>
+                <a class="btn btn-secondary" href="relatorios.html">Exportar visão</a>
+              </div>
+              <div class="card-body">
+                <div class="section-toolbar">
+                  <div class="search-field">
+                    <span aria-hidden="true">⌕</span>
+                    <label class="sr-only" for="container-search">Buscar contêiner</label>
+                    <input id="container-search" type="search" placeholder="Buscar código ISO, local ou indústria">
+                  </div>
+                  <div class="toolbar-actions">
+                    <label class="sr-only" for="industry-filter">Filtrar por indústria</label>
+                    <select class="filter-select" id="industry-filter">
+                      <option value="all">Todas as indústrias</option>
+                    </select>
+                    <label class="sr-only" for="status-filter">Filtrar por status</label>
+                    <select class="filter-select" id="status-filter">
+                      <option value="all">Todos os status</option>
+                      <option value="green">Liberado pela Alfândega</option>
+                      <option value="red">Retido para Inspeção</option>
+                      <option value="amber">Aguardando Desembaraço</option>
+                      <option value="slate">Recolhido</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Contêiner / indústria</th>
+                        <th>Status aduaneiro</th>
+                        <th>Localização</th>
+                        <th>Agendamento</th>
+                        <th><span class="sr-only">Ação</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="container-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="stack" aria-label="Resumo operacional">
+            <article class="carousel reveal" aria-label="Fluxos principais do sistema">
+              <div class="carousel-track">
+                <div class="carousel-slide"><span class="slide-kicker">Fluxo 01 · Governança</span><span class="slide-number">01</span><h3>Liberação fiscal vira ação operacional.</h3><p>O status integrado dispara a notificação persistente e libera a emissão da autorização, sem contornar a soberania aduaneira.</p></div>
+                <div class="carousel-slide"><span class="slide-kicker">Fluxo 02 · Campo</span><span class="slide-number">02</span><h3>O pátio fala a mesma língua.</h3><p>Quadra, bloco, pilha e nível registram a posição exata com exclusividade 3D e trilha auditável.</p></div>
+                <div class="carousel-slide"><span class="slide-kicker">Fluxo 03 · Guarita</span><span class="slide-number">03</span><h3>Menos fila, mais previsibilidade.</h3><p>O motorista consulta pelo CPF antes de sair e o fiscal valida em até dois passos no portão.</p></div>
+              </div>
+              <div class="carousel-controls">
+                <button class="carousel-btn" data-carousel-prev type="button" aria-label="Fluxo anterior">‹</button>
+                <div class="carousel-dots" aria-label="Selecionar fluxo"></div>
+                <button class="carousel-btn" data-carousel-next type="button" aria-label="Próximo fluxo">›</button>
+              </div>
+            </article>
+
+            <article class="card card-pad reveal">
+              <div class="section-toolbar">
+                <div>
+                  <h2 class="card-title">Mapa de atenção</h2>
+                  <p class="card-subtitle">Galeria dinâmica das zonas do pátio (clique para filtrar)</p>
+                </div>
+                <a class="inline-link" href="patio.html">Abrir pátio →</a>
+              </div>
+              <div class="gallery-grid" id="patio-gallery-grid" aria-label="Galeria dinâmica de zonas do pátio">
+                <div class="gallery-tile"><strong>Q-04 / Bloco B</strong><span>1 contêiner · 1 liberado</span></div>
+                <div class="gallery-tile"><strong>Q-02 / Bloco A</strong><span>1 contêiner · 1 retido</span></div>
+                <div class="gallery-tile"><strong>Q-07 / Bloco D</strong><span>1 contêiner · 1 crítico</span></div>
+              </div>
+            </article>
+
+            <article class="card card-pad reveal">
+              <div class="section-toolbar">
+                <div>
+                  <h2 class="card-title">Atalhos por perfil</h2>
+                  <p class="card-subtitle">Teste a segregação de funções (RN-07)</p>
+                </div>
+              </div>
+              <ul class="info-list">
+                <li><span>Órgão Regulador (RF-06)</span><a class="inline-link" href="alfandega.html">Liberar/Reter →</a></li>
+                <li><span>Operador de Pátio (RF-04)</span><a class="inline-link" href="patio.html">Mover carga →</a></li>
+                <li><span>Fiscal de Guarita (RF-12)</span><a class="inline-link" href="guarita.html">Validar portão →</a></li>
+                <li><span>Administrador (RF-16)</span><a class="inline-link" href="admin.html">Contas/Perfis →</a></li>
+                <li><span>Motorista Mobile (RF-11)</span><a class="inline-link" href="motorista.html">Consultar CPF →</a></li>
+              </ul>
+            </article>
+
+            <article class="card card-pad reveal">
+              <p class="eyebrow">RF-16 · RN-07</p>
+              <h2 class="card-title">Perfis e segregação</h2>
+              <p class="card-subtitle" style="margin-bottom:12px">Clique em qualquer perfil abaixo para alternar a sessão simulada:</p>
+              <ul class="profile-grid" id="dashboard-profile-chips">
+                <li class="profile-chip" data-switch-role="Administrador" role="button" tabindex="0"><strong>Administrador</strong><span>contas e perfis</span></li>
+                <li class="profile-chip" data-switch-role="Gestor_Industria" role="button" tabindex="0"><strong>Gestor_Industria</strong><span>agendamentos</span></li>
+                <li class="profile-chip" data-switch-role="Operador_Patio" role="button" tabindex="0"><strong>Operador_Patio</strong><span>coordenadas físicas</span></li>
+                <li class="profile-chip" data-switch-role="Fiscal_Guarita" role="button" tabindex="0"><strong>Fiscal_Guarita</strong><span>entrada e saída</span></li>
+                <li class="profile-chip" data-switch-role="Autoridade_Portuaria" role="button" tabindex="0"><strong>Autoridade_Portuaria</strong><span>relatórios/auditoria</span></li>
+                <li class="profile-chip" data-switch-role="Orgao_Regulador" role="button" tabindex="0"><strong>Orgao_Regulador</strong><span>status fiscal</span></li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+        <p class="footer-note">SGRC-Suape v1.1 · Pontos de quebra: <strong>360px</strong> (mobile), <strong>768px</strong> (tablet) e <strong>1280px</strong> (desktop) · Persistência simulada via localStorage.</p>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div><p class="eyebrow">Detalhamento</p><h2 id="modal-title">Contêiner</h2></div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

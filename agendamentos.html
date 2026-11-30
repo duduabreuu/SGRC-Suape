@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agendamento, reagendamento e cancelamento de recolha do SGRC-Suape">
+  <title>Agendamentos · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="appointments">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html"><img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário"></a>
+      <nav class="primary-nav">
+        <span class="nav-label">Operação</span>
+        <a class="nav-link" data-page="dashboard" href="index.html"><span class="nav-icon">⌂</span>Painel logístico</a>
+        <a class="nav-link" data-page="appointments" href="agendamentos.html"><span class="nav-icon">◷</span>Agendamentos</a>
+        <a class="nav-link" data-page="patio" href="patio.html"><span class="nav-icon">⌖</span>Movimentação de pátio</a>
+        <a class="nav-link" data-page="gate" href="guarita.html"><span class="nav-icon">▣</span>Guarita de acesso</a>
+        <a class="nav-link" data-page="customs" href="alfandega.html"><span class="nav-icon">⚖</span>Controle aduaneiro</a>
+        <span class="nav-label" style="margin-top:18px">Governança &amp; Campo</span>
+        <a class="nav-link" data-page="reports" href="relatorios.html"><span class="nav-icon">▤</span>Relatórios e auditoria</a>
+        <a class="nav-link" data-page="admin" href="admin.html"><span class="nav-icon">⚙</span>Administração</a>
+        <a class="nav-link" data-page="driver" href="motorista.html"><span class="nav-icon">↗</span>Consulta do motorista</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo</div>
+        <small>Persistência local (localStorage)<br>Baseado no SRS v1.1 · 26 nov. 2026</small>
+      </div>
+    </aside>
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb">SGRC-Suape <span aria-hidden="true">/</span> <strong>Agendamentos de recolha</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+          <button class="icon-btn" id="notification-button" type="button" aria-label="Ver notificações" title="Notificações de liberação (RF-08)">♢<span class="notification-badge" id="topbar-badge">1</span></button>
+          <div class="role-switcher" id="role-switcher">
+            <button class="profile-btn" id="profile-switcher-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Alternar perfil simulado">
+              <span class="avatar" id="topbar-avatar">ED</span>
+              <span class="profile-copy">
+                <strong id="topbar-user-name">Eduardo</strong>
+                <small id="topbar-user-role">Gestor_Industria ▾</small>
+              </span>
+            </button>
+            <div class="role-dropdown" id="role-dropdown" role="menu" aria-label="Perfis de acesso RF-16"></div>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="access-guard-banner"></div>
+        <section class="page-heading reveal">
+          <div>
+            <p class="eyebrow">RF-01 · RF-02 · RF-03 · RF-09 · RF-10 · RN-10</p>
+            <h1>Agendamentos de recolha</h1>
+            <p class="lede">Registre novas intenções de recolha, vincule veículo e motorista credenciado, ou gerencie reagendamentos e cancelamentos antes do ingresso na guarita.</p>
+          </div>
+          <div class="heading-actions"><a class="btn btn-secondary" href="index.html">← Voltar ao painel</a></div>
+        </section>
+
+        <div class="content-grid">
+          <div class="stack">
+            <section class="card reveal">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="appointment-form-title">Nova intenção de recolha</h2>
+                  <p class="card-subtitle" id="appointment-form-subtitle">Todos os campos são validados antes da gravação (RN-01, RN-03, RN-04, RN-10).</p>
+                </div>
+                <span class="status status-blue" id="appointment-mode-badge">Novo registro</span>
+              </div>
+              <div class="card-body">
+                <form id="appointment-form">
+                  <input type="hidden" id="editing-appointment-id" value="">
+                  <div class="form-grid">
+                    <div class="form-field full">
+                      <label class="form-label" for="appointment-container">Código do contêiner · ISO 6346</label>
+                      <input class="form-input" id="appointment-container" maxlength="11" placeholder="Ex.: MSKU4829104 ou HLXU7731209" required>
+                      <span class="form-hint">3 letras + U/J/Z + 7 algarismos · RN-01</span>
+                      <div id="appointment-status"></div>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-date">Data da recolha</label>
+                      <input class="form-input" id="appointment-date" type="date" value="2026-11-28" required>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-window">Janela de horário</label>
+                      <select class="form-input" id="appointment-window">
+                        <option>08:00 às 10:00</option>
+                        <option>10:00 às 12:00</option>
+                        <option selected>14:00 às 16:00</option>
+                        <option>16:00 às 18:00</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-plate">Placa do caminhão</label>
+                      <input class="form-input" id="appointment-plate" placeholder="PEQ-4B21" required>
+                      <span class="form-hint">Padrão Mercosul ou anterior · RN-04</span>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-industry">Indústria consignatária</label>
+                      <select class="form-input" id="appointment-industry" required>
+                        <option value="">Selecione a indústria</option>
+                      </select>
+                      <span class="form-hint">Vínculo Motorista_Industria · RN-10</span>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-cpf">CPF do motorista</label>
+                      <input class="form-input" id="appointment-cpf" inputmode="numeric" placeholder="123.458.912-00" required>
+                      <span class="form-hint">Indexado via hash SHA-256 (RNF-02 / RP-01)</span>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-driver-name">Nome completo</label>
+                      <input class="form-input" id="appointment-driver-name" placeholder="Carlos Alberto" autocomplete="name" required>
+                      <span class="form-hint">Cadastro da entidade Motorista</span>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-cnh">CNH</label>
+                      <input class="form-input" id="appointment-cnh" inputmode="numeric" maxlength="11" placeholder="12345678901" required>
+                      <span class="form-hint">11 dígitos numéricos · RF-02 / RN-10</span>
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="appointment-phone">Telefone</label>
+                      <input class="form-input" id="appointment-phone" inputmode="tel" maxlength="11" placeholder="81999991234" required>
+                      <span class="form-hint">Telefone para contato operacional</span>
+                    </div>
+                    <div class="form-field full">
+                      <label class="check-field" for="appointment-credential">
+                        <input id="appointment-credential" type="checkbox" checked>
+                        <span>
+                          <strong>Credenciamento ativo confirmado</strong>
+                          <small>Motorista_Industria vigente para a indústria selecionada · RN-10</small>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-ghost" id="cancel-edit-appointment" type="button" hidden>Cancelar edição</button>
+                    <button class="btn btn-secondary" id="use-demo-blocked" type="button">Testar carga retida</button>
+                    <button class="btn btn-secondary" id="use-demo-valid" type="button">Preencher exemplo</button>
+                    <button class="btn btn-primary" id="appointment-submit-btn" type="submit">Confirmar agendamento <span aria-hidden="true">→</span></button>
+                  </div>
+                  <div class="form-note" style="margin-top:18px">
+                    <span aria-hidden="true">ⓘ</span>
+                    <span><strong>Governança aduaneira (RN-02):</strong> o agendamento pode ser registrado com pendência fiscal, mas o sistema bloqueia automaticamente a emissão da autorização de entrada até que o Órgão Regulador altere o status para <strong>Liberado pela Alfândega</strong>.</span>
+                  </div>
+                  <div id="appointment-result" style="display:none;margin-top:14px" role="status"></div>
+                </form>
+              </div>
+            </section>
+
+            <section class="card reveal">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Agendamentos registrados (RF-03)</h2>
+                  <p class="card-subtitle">Reagende janela/veículo/motorista ou cancele antes da entrada na guarita para liberar o contêiner (RN-03).</p>
+                </div>
+                <span class="status status-green" id="active-appointments-badge">Ativos</span>
+              </div>
+              <div class="card-body">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>ID / Contêiner</th>
+                        <th>Janela / Placa</th>
+                        <th>Motorista (CPF)</th>
+                        <th>Status / Autorização</th>
+                        <th>Ações (RF-03)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="appointments-list-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <article class="card card-pad reveal">
+              <p class="eyebrow">Critérios do fluxo</p>
+              <div class="steps">
+                <div class="step"><span class="step-num">01</span><div><strong>Validar contêiner (RN-01 / RN-03)</strong><p>ISO 6346, ausência de agendamento ativo e ID sequencial (#1000, #1010...).</p></div></div>
+                <div class="step"><span class="step-num">02</span><div><strong>Vincular acesso (RN-04 / RN-10)</strong><p>Placa, CPF em hash SHA-256, CNH de 11 dígitos e credenciamento ativo.</p></div></div>
+                <div class="step"><span class="step-num">03</span><div><strong>Reagendar ou cancelar (RF-03)</strong><p>Permitido antes do registro de entrada na guarita; libera o contêiner e grava auditoria.</p></div></div>
+              </div>
+            </article>
+            <article class="callout reveal">
+              <p><strong>RN-08 · Validade temporal</strong><br>A autorização de entrada fica válida durante a janela agendada, com tolerância máxima de 2 horas após o horário final previsto.</p>
+            </article>
+          </aside>
+        </div>
+        <p class="footer-note">SGRC-Suape v1.1 · Persistência em localStorage sincronizada com Painel, Motorista, Guarita e Auditoria.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

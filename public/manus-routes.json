@@ -1,0 +1,40 @@
+{
+  "routes": [
+    {
+      "path": "/login.html",
+      "title": "Acesso ao sistema — SGRC-Suape"
+    },
+    {
+      "path": "/index.html",
+      "title": "Painel logístico — SGRC-Suape"
+    },
+    {
+      "path": "/agendamentos.html",
+      "title": "Agendamentos — SGRC-Suape"
+    },
+    {
+      "path": "/motorista.html",
+      "title": "Consulta do motorista — SGRC-Suape"
+    },
+    {
+      "path": "/patio.html",
+      "title": "Movimentação de pátio — SGRC-Suape"
+    },
+    {
+      "path": "/guarita.html",
+      "title": "Guarita de acesso — SGRC-Suape"
+    },
+    {
+      "path": "/alfandega.html",
+      "title": "Controle aduaneiro — SGRC-Suape"
+    },
+    {
+      "path": "/relatorios.html",
+      "title": "Relatórios e auditoria — SGRC-Suape"
+    },
+    {
+      "path": "/admin.html",
+      "title": "Administração — SGRC-Suape"
+    }
+  ]
+}

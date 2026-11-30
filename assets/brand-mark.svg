@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SGRC-Suape">
+  <rect width="128" height="128" rx="28" fill="#07131f"/>
+  <rect x="22" y="22" width="84" height="84" rx="22" fill="#12c6d4"/>
+  <path d="M37 45h30c8 0 14 6 14 14s-6 14-14 14H51c-4 0-7 3-7 7s3 7 7 7h35" fill="none" stroke="#07131f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M86 45v42" stroke="#07131f" stroke-width="10" stroke-linecap="round"/>
+</svg>

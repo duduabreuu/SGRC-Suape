@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Validação de entrada e saída na guarita do SGRC-Suape">
+  <title>Guarita de acesso · SGRC-Suape</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="gate">
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="index.html"><img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário"></a>
+      <nav class="primary-nav">
+        <span class="nav-label">Operação</span>
+        <a class="nav-link" data-page="dashboard" href="index.html"><span class="nav-icon">⌂</span>Painel logístico</a>
+        <a class="nav-link" data-page="appointments" href="agendamentos.html"><span class="nav-icon">◷</span>Agendamentos</a>
+        <a class="nav-link" data-page="patio" href="patio.html"><span class="nav-icon">⌖</span>Movimentação de pátio</a>
+        <a class="nav-link" data-page="gate" href="guarita.html"><span class="nav-icon">▣</span>Guarita de acesso</a>
+        <a class="nav-link" data-page="customs" href="alfandega.html"><span class="nav-icon">⚖</span>Controle aduaneiro</a>
+        <span class="nav-label" style="margin-top:18px">Governança &amp; Campo</span>
+        <a class="nav-link" data-page="reports" href="relatorios.html"><span class="nav-icon">▤</span>Relatórios e auditoria</a>
+        <a class="nav-link" data-page="admin" href="admin.html"><span class="nav-icon">⚙</span>Administração</a>
+        <a class="nav-link" data-page="driver" href="motorista.html"><span class="nav-icon">↗</span>Consulta do motorista</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo</div>
+        <small>Persistência local (localStorage)<br>Baseado no SRS v1.1 · 26 nov. 2026</small>
+      </div>
+    </aside>
+    <main class="main" id="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu">☰</button>
+          <div class="breadcrumb">SGRC-Suape <span aria-hidden="true">/</span> <strong>Guarita de acesso</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+          <button class="icon-btn" id="notification-button" type="button" aria-label="Ver notificações" title="Notificações de liberação (RF-08)">♢<span class="notification-badge" id="topbar-badge">1</span></button>
+          <div class="role-switcher" id="role-switcher">
+            <button class="profile-btn" id="profile-switcher-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Alternar perfil simulado">
+              <span class="avatar" id="topbar-avatar">ED</span>
+              <span class="profile-copy">
+                <strong id="topbar-user-name">Eduardo</strong>
+                <small id="topbar-user-role">Gestor_Industria ▾</small>
+              </span>
+            </button>
+            <div class="role-dropdown" id="role-dropdown" role="menu" aria-label="Perfis de acesso RF-16"></div>
+          </div>
+        </div>
+      </header>
+      <div class="page-content">
+        <div id="access-guard-banner"></div>
+        <section class="page-heading reveal">
+          <div>
+            <p class="eyebrow">RF-12 · RN-02 · RN-08 · Conferência operacional</p>
+            <h1>Guarita de acesso</h1>
+            <p class="lede">Valide o código de autorização ou a placa do veículo no ingresso ao terminal e registre a saída efetiva após o carregamento para encerrar o ciclo.</p>
+          </div>
+        </section>
+
+        <section class="gate-banner reveal">
+          <div>
+            <h2>Portão Norte · Guarita 02</h2>
+            <p>Terminal conectado · perfil autorizado: Fiscal_Guarita · CPF mascarado (RP-01)</p>
+          </div>
+          <div class="gate-status">Operação normal</div>
+        </section>
+
+        <div class="content-grid" style="margin-top:18px">
+          <section class="card reveal">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Validar entrada e baixa de saída</h2>
+                <p class="card-subtitle">Código de autorização ou placa · conferência em até 2 passos</p>
+              </div>
+              <span class="status status-blue" id="gate-step-badge">Passo 1 de 2</span>
+            </div>
+            <div class="card-body">
+              <div class="verify-panel">
+                <div class="form-field">
+                  <label class="form-label" for="gate-code">Identificador de acesso (Autorização ou Placa)</label>
+                  <input class="form-input" id="gate-code" placeholder="Ex.: AUT-2026-8841 ou PEQ-4B21" autocomplete="off">
+                </div>
+                <button class="btn btn-primary" id="gate-verify" type="button">Validar entrada</button>
+              </div>
+              <div class="form-actions" style="justify-content:flex-start;margin-top:14px">
+                <button class="btn btn-ghost" id="gate-demo" type="button">Testar autorização válida</button>
+                <button class="btn btn-ghost" id="gate-demo-expired" type="button">Testar janela expirada (+2h)</button>
+              </div>
+              <div class="verification-result" id="gate-result" role="status" aria-live="polite"></div>
+              <div id="gate-actions" hidden style="margin-top:18px">
+                <div class="divider"></div>
+                <p class="form-hint" style="margin-bottom:10px">Ingresso registrado. Após o carregamento do contêiner, confirme a baixa de saída para concluir o agendamento:</p>
+                <button class="btn btn-primary" id="register-exit" type="button">Confirmar saída do contêiner →</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack">
+            <article class="card card-pad reveal">
+              <p class="eyebrow">Sinalização (RNF-08 / RP-01)</p>
+              <ul class="info-list">
+                <li><span>Entrada autorizada</span><strong style="color:var(--green-500)">Verde + texto</strong></li>
+                <li><span>Acesso bloqueado/expirado</span><strong style="color:var(--red-500)">Vermelho + motivo</strong></li>
+                <li><span>CPF em tela compartilhada</span><strong>Mascarado (***.XXX.XXX-**)</strong></li>
+                <li><span>Baixa de saída</span><strong>Concluído + Recolhido</strong></li>
+              </ul>
+            </article>
+            <article class="callout reveal">
+              <p><strong>RN-08 · Tolerância de 2 horas</strong><br>Autorizações expiradas após a tolerância máxima de 2 horas do fim da janela agendada são recusadas automaticamente na guarita.</p>
+            </article>
+          </aside>
+        </div>
+        <p class="footer-note">SGRC-Suape v1.1 · Sincronizado com Agendamentos, Pátio e Trilha de Auditoria.</p>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

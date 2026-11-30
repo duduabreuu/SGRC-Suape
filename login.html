@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <meta name="description" content="Autenticação e controle de acesso por perfil (RF-16 / RN-07) do SGRC-Suape.">
+  <title>Acesso ao sistema · SGRC-Suape</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="login-page" data-page="login">
+  <a class="sr-only" href="#login-main">Pular para o formulário de autenticação</a>
+
+  <div class="login-shell">
+    <!-- Painel Institucional Esquerdo -->
+    <aside class="login-hero" aria-label="Informações institucionais do SGRC-Suape">
+      <div class="login-hero-top">
+        <a class="brand" href="login.html" style="padding:0">
+          <img class="logo-image" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape — controle portuário">
+        </a>
+        <button class="icon-btn login-contrast-btn" id="contrast-toggle" type="button" aria-label="Ativar alto contraste" aria-pressed="false" title="Alto contraste (WCAG AA)">◐</button>
+      </div>
+
+      <div class="login-hero-body">
+        <p class="eyebrow" style="color:var(--cyan-300)">RF-16 · RN-07 · RNF-02 · LGPD (RP-01)</p>
+        <h1>Controle integrado de contêineres em Suape.</h1>
+        <p class="lede">
+          Autenticação segregada por perfil operacional para agendamento de recolha, rastreamento de pátio, validação em guarita e desembaraço aduaneiro.
+        </p>
+
+        <div class="login-pillars">
+          <div class="login-pillar">
+            <strong>Segregação de Funções (RN-07)</strong>
+            <span>Cada perfil acessa exclusivamente as operações autorizadas ao seu papel.</span>
+          </div>
+          <div class="login-pillar">
+            <strong>Trilha Auditável (RN-06)</strong>
+            <span>Registros de sessão, movimentação e liberação fiscal em formato imutável.</span>
+          </div>
+        </div>
+
+        <div class="login-driver-box">
+          <div>
+            <strong>Motorista autônomo ou credenciado?</strong>
+            <p>Consulte sua autorização de entrada pelo CPF sem precisar de senha (RP-04).</p>
+          </div>
+          <a class="btn btn-secondary" href="motorista.html">Consulta CPF →</a>
+        </div>
+      </div>
+
+      <div class="login-hero-footer">
+        <div class="demo-label"><span class="demo-dot"></span>Ambiente demonstrativo · SRS v1.1</div>
+        <small>Complexo Industrial Portuário de Suape · Ipojuca / Cabo de Santo Agostinho - PE</small>
+      </div>
+    </aside>
+
+    <!-- Painel Direito: Formulário de Login -->
+    <main class="login-main" id="login-main">
+      <div class="login-card reveal revealed">
+        <div class="login-card-top">
+          <img class="login-mobile-logo" src="img/logo-sgrc-suape.svg" alt="SGRC-Suape">
+          <p class="eyebrow">Autenticação institucional</p>
+          <h2>Entrar no SGRC-Suape</h2>
+          <p class="card-subtitle">Informe seu e-mail institucional e senha ou utilize um perfil de demonstração abaixo.</p>
+        </div>
+
+        <div id="active-session-banner" hidden></div>
+        <div id="login-feedback" class="form-note" style="display:none;margin-bottom:16px" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="login-email">E-mail institucional</label>
+            <input
+              class="form-input"
+              id="login-email"
+              type="email"
+              placeholder="usuario@suape.pe.gov.br"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="form-field" style="margin-top:14px">
+            <label class="form-label" for="login-password">Senha</label>
+            <div class="password-field-wrap">
+              <input
+                class="form-input"
+                id="login-password"
+                type="password"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+              >
+              <button class="password-toggle-btn" id="toggle-login-password" type="button" aria-label="Mostrar senha">Mostrar</button>
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="login-remember" for="remember-session">
+              <input id="remember-session" type="checkbox" checked>
+              <span>Manter sessão ativa</span>
+            </label>
+            <button class="inline-link login-forgot-btn" id="open-recovery-modal" type="button">Esqueci minha senha</button>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" style="min-height:46px;font-size:13px">
+            Entrar no sistema <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="divider" style="margin:22px 0 16px"></div>
+
+        <div>
+          <div class="section-toolbar" style="margin-bottom:10px">
+            <div>
+              <strong style="font-size:12px;color:var(--ink-900)">Acesso rápido por perfil (RF-16)</strong>
+              <p class="form-hint" style="margin:2px 0 0">Clique para autenticar e abrir o módulo correspondente:</p>
+            </div>
+          </div>
+
+          <div class="quick-roles-grid" id="quick-roles-grid">
+            <button class="profile-chip quick-role-btn" type="button" data-quick-email="eduardo@suapenorte.com.br">
+              <strong>Gestor_Industria</strong>
+              <span>Eduardo · Painel logístico</span>
+            </button>
+            <button class="profile-chip quick-role-btn" type="button" data-quick-email="joao.patio@suape.pe.gov.br">
+              <strong>Operador_Patio</strong>
+              <span>João Vitor · Pátio</span>
+            </button>
+            <button class="profile-chip quick-role-btn" type="button" data-quick-email="guarita.norte@suape.pe.gov.br">
+              <strong>Fiscal_Guarita</strong>
+              <span>Agente Guarita · Portão</span>
+            </button>
+            <button class="profile-chip quick-role-btn" type="button" data-quick-email="alfandega@rfb.gov.br">
+              <strong>Orgao_Regulador</strong>
+              <span>Auditor Fiscal · Alfândega</span>
+            </button>
+            <button class="profile-chip quick-role-btn" type="button" data-quick-email="operacoes@suape.pe.gov.br">
+              <strong>Autoridade_Portuaria</strong>
+              <span>Autoridade · Relatórios</span>
+            </button>
+            <button class="profile-chip quick-role-btn" type="button" data-quick-email="admin@sgrc-suape.pe.gov.br">
+              <strong>Administrador</strong>
+              <span>Admin · Governança</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="footer-note" style="margin-top:20px">
+          SGRC-Suape v1.1 · Responsivo em <strong>360px</strong>, <strong>768px</strong> e <strong>1280px</strong> · <a href="motorista.html">Consulta pública do motorista</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Recuperação de Senha -->
+  <div class="modal-backdrop" id="recovery-modal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="recovery-modal-title">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">RF-16 · Governança</p>
+          <h2 id="recovery-modal-title">Recuperar acesso</h2>
+        </div>
+        <button class="modal-close" id="close-recovery-modal" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="lede" style="margin-bottom:14px">Informe o e-mail institucional cadastrado em <code>UsuarioSistema</code> para solicitar a redefinição de credencial.</p>
+        <form id="recovery-form">
+          <div class="form-field">
+            <label class="form-label" for="recovery-email">E-mail institucional</label>
+            <input class="form-input" id="recovery-email" type="email" placeholder="nome@suape.pe.gov.br" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-secondary" id="cancel-recovery-btn" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Enviar instruções</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

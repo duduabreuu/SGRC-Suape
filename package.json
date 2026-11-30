@@ -1,0 +1,10 @@
+{
+  "name": "sgrc-suape",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end acadêmico do Sistema de Gestão e Rastreabilidade de Contêineres em Suape",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
